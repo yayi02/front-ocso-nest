@@ -11,7 +11,7 @@ const LocationsPage = async ({searchParams}: {
   const token = userCookies.get(TOKEN_NAME)?.value;
 
   let { data } = await axios.get<Location[]>(
-    "http://127.0.0.1:4000/locations",
+    '${API_URL}/locations',
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -39,6 +39,7 @@ const LocationsPage = async ({searchParams}: {
           <div className="w-8/12" />
           <LocationCard store={searchParams.store}/>
         </div>
+        <FormNewLocation/>
       </div>
     </div>
   );
