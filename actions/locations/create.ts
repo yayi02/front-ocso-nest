@@ -28,8 +28,13 @@ export async function createLocation(formData: FormData) {
     method: "POST"
     body : JSON.stringify(location),
     headers: {
+      'content-type' : 'application/json',
       ...authHeaders()
     }
   });
-  if (response.status === 201) revialidateTag("dashboard:locations")
+  const {locationId} : Location = await response.json()
+  if (response.status === 201) {
+    revialidateTag("dashboard:locations")
+    redirect('/dashboard?store=${locationId}')
+  }
 }
