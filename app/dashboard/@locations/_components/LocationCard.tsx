@@ -18,7 +18,7 @@ export default async function LocationCard({
         ...authHeaders()
       },
       next:{
-        tags:["dashboard:locations", "dashboard:locations:${store}"]
+        tags:["dashboard:locations", 'dashboard:locations:${store}']
       }
     }
   );
@@ -33,7 +33,7 @@ export default async function LocationCard({
         <Divider />
         <CardBody>
         <p className="w-full">
-            Manager: <Link href={{pathname: '/dashboard/managers'}}><b>{data.manager?.managerFullName}</b></Link>
+            Manager: <Link href={{pathname: '/dashboard/managers/${data.manager?.managerId}'}}><b>{data.manager?.managerFullName}</b></Link>
         </p>
         </CardBody>
     </Card>
