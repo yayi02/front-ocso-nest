@@ -8,7 +8,7 @@ export default function UpdateLocation({children}: {children: ReactNode}) {
 
     return (
         <>
-            <Button onPress={onOpen}>Open Modal</Button>
+            <Button onPress={onOpen} color="primary"><LuPenTool size="20"/></Button>
             <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
                 <ModalContent>
                     {() => (
