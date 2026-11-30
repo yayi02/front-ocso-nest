@@ -1,5 +1,4 @@
 import { Location } from "@/entities";
-import axios from "axios";
 import { Card, CardHeader, CardBody, Divider } from "@nextui-org/react";
 import { API_URL } from "@/constants";
 import { authHeaders } from "@/helpers/authHeaders";
@@ -12,14 +11,19 @@ export default async function LocationCard({
 }) {
     if(!store) return null;
 
-  const { data } = await axios.get<Location>(
+  const response = await fetch(
     `${API_URL}/location/${store}`,
     {
       headers: {
         ...authHeaders()
       },
+      next:{
+        tags:["dashboard:locations", "dashboard:locations:${store}"]
+      }
     }
   );
+
+  const data: Location = await response.json()
 
     return (
     <Card>

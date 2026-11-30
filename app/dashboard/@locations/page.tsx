@@ -10,14 +10,19 @@ import { authHeaders } from "@/helpers/authHeaders";
 const LocationsPage = async ({searchParams}: {
   searchParams: { [key: string]: string | string[] | undefined };
 }) => {
-  let { data } = await axios.get<Location[]>(
+  const response = await fetch(
     '${API_URL}/locations',
     {
       headers: {
         ...authHeaders()
       },
+      next:{
+        tags:["dashboard:locations"]
+      }
     },
   );
+
+  let data: Location[] = await response.json()
 
   data = [
     {
