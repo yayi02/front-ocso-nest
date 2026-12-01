@@ -22,6 +22,9 @@ return (
         <p className="w-full">
           Teléfono: <b>{data.managerPhoneNumber}</b>
         </p>
+        <p className="w-full">
+            Salario: <b>{manager.managerSalary}</b>
+            </p>
         <p className={manager.location ? "" : "hidden"}>
               Tienda: <Link href={{pathname: '/dashboard/locations', query:{store: manager?.location?.locationId}}}><b className="underline">{data.location.locationName}</b></Link>
             </p>
