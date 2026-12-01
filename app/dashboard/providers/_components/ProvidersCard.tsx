@@ -5,7 +5,7 @@ import ProviderCard from "./_components/ProviderCard";
 
 export default function ProviderCard({ provider }: { provider: Provider }) {
   return (
-    <Card className="pr-20 justify-left text-left">
+    <Card className="w-full min-w-[350px]">
       <CardHeader>{provider.providerName}</CardHeader>
 
       <Divider />
@@ -19,10 +19,9 @@ export default function ProviderCard({ provider }: { provider: Provider }) {
           Numero de teléfono: 
         </p>
         <b>{provider.providerPhoneNumber}</b>
-        {
-          provider.products ? (
+        {provider.products.length !=== 0 ? (
             <p>
-              Tiene <b>{provider.products.length}</b> productos
+              Tiene <b>{provider.products.length}</b> productos{provider.products.length > 1 ? "s" : ""}
             </p>
           ) : (
             <p>No tiene productos</p>
