@@ -36,6 +36,10 @@ export default function FormUpdateProvider({
       <Button color="primary" type="submit">
         Actualizar
       </Button>
+      <DeleteProvider>
+        <h1 className="text-white text-4xl text-center">¿Estas seguro de eliminar al Proveedor <b>{provider.providerName}?</b></h1>
+        <DeleteProviderButton providerId={providerId} />
+        </DeleteProvider>
     </form>
     </>
   );
